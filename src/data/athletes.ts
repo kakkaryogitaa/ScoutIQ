@@ -1,0 +1,132 @@
+import { Athlete } from '../types/athlete';
+import { calculateScore } from '../utils/score';
+
+const baseAthletes = [
+  {
+    id: '1',
+    name: 'Aarav Singh',
+    sport: 'Football',
+    position: 'Forward',
+    age: 19,
+    stats: { speed: 88, stamina: 84, accuracy: 79, strength: 72, agility: 86 },
+  },
+  {
+    id: '2',
+    name: 'Rohan Mehta',
+    sport: 'Football',
+    position: 'Midfielder',
+    age: 21,
+    stats: { speed: 76, stamina: 89, accuracy: 82, strength: 74, agility: 80 },
+  },
+  {
+    id: '3',
+    name: 'Kabir Nair',
+    sport: 'Football',
+    position: 'Defender',
+    age: 22,
+    stats: { speed: 70, stamina: 81, accuracy: 69, strength: 85, agility: 71 },
+  },
+  {
+    id: '4',
+    name: 'Vihaan Sharma',
+    sport: 'Football',
+    position: 'Goalkeeper',
+    age: 20,
+    stats: { speed: 65, stamina: 74, accuracy: 77, strength: 83, agility: 78 },
+  },
+  {
+    id: '5',
+    name: 'Dev Malhotra',
+    sport: 'Football',
+    position: 'Winger',
+    age: 18,
+    stats: { speed: 91, stamina: 80, accuracy: 76, strength: 68, agility: 90 },
+  },
+
+  {
+    id: '6',
+    name: 'Ishaan Kapoor',
+    sport: 'Basketball',
+    position: 'Point Guard',
+    age: 20,
+    stats: { speed: 85, stamina: 78, accuracy: 88, strength: 70, agility: 87 },
+  },
+  {
+    id: '7',
+    name: 'Aditya Rao',
+    sport: 'Basketball',
+    position: 'Shooting Guard',
+    age: 21,
+    stats: { speed: 82, stamina: 76, accuracy: 90, strength: 73, agility: 84 },
+  },
+  {
+    id: '8',
+    name: 'Yash Verma',
+    sport: 'Basketball',
+    position: 'Small Forward',
+    age: 22,
+    stats: { speed: 79, stamina: 82, accuracy: 80, strength: 81, agility: 78 },
+  },
+  {
+    id: '9',
+    name: 'Neel Joshi',
+    sport: 'Basketball',
+    position: 'Power Forward',
+    age: 23,
+    stats: { speed: 71, stamina: 77, accuracy: 73, strength: 88, agility: 70 },
+  },
+  {
+    id: '10',
+    name: 'Arjun Bedi',
+    sport: 'Basketball',
+    position: 'Center',
+    age: 24,
+    stats: { speed: 67, stamina: 75, accuracy: 72, strength: 92, agility: 66 },
+  },
+
+  {
+    id: '11',
+    name: 'Sai Deshmukh',
+    sport: 'Cricket',
+    position: 'Batsman',
+    age: 19,
+    stats: { speed: 74, stamina: 83, accuracy: 91, strength: 69, agility: 77 },
+  },
+  {
+    id: '12',
+    name: 'Harsh Tiwari',
+    sport: 'Cricket',
+    position: 'Bowler',
+    age: 22,
+    stats: { speed: 81, stamina: 86, accuracy: 84, strength: 78, agility: 73 },
+  },
+  {
+    id: '13',
+    name: 'Kunal Arora',
+    sport: 'Cricket',
+    position: 'All-Rounder',
+    age: 21,
+    stats: { speed: 80, stamina: 88, accuracy: 82, strength: 80, agility: 79 },
+  },
+  {
+    id: '14',
+    name: 'Manav Kohli',
+    sport: 'Cricket',
+    position: 'Wicketkeeper',
+    age: 20,
+    stats: { speed: 77, stamina: 79, accuracy: 85, strength: 72, agility: 88 },
+  },
+  {
+    id: '15',
+    name: 'Tanish Chawla',
+    sport: 'Cricket',
+    position: 'Spinner',
+    age: 23,
+    stats: { speed: 69, stamina: 81, accuracy: 87, strength: 71, agility: 75 },
+  },
+] as const;
+
+export const athletes: Athlete[] = baseAthletes.map((athlete) => ({
+  ...athlete,
+  score: calculateScore(athlete.stats),
+}));
